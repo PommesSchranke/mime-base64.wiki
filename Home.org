@@ -26,7 +26,7 @@
   4. All quoted printable decoders I tried (Java, Python, Outlook, Thunderbird...) kept the digital signatures in tact on decoding. 
      It's the de facto standard of decoding, and there's no reason not to go with it.
 
-* If you need a fix
+* In case you need a fix NOW
 
   I bodged together a workaround, that is in production without problems use since more than two years now.
   Find it here: [[https://gitlab.com/ChipsBarrier/mime-quotedprintmscompat]]
