@@ -12,7 +12,7 @@
   The original version of =MIME::QuotedPrint::decode_qp= destroys the signatures of signed PDF files with said EOLs
   by changing the contents of the encoded document on decoding, and is therefore not usable in professional workflows
   when ever electronic signatures are involved. It does so, by enforcing some “standard” EOL on each and every line, "\r\n" namely, if no
-  encoed EOL was found (e.g. '=0D=0A') and therefore changing the checksum of the document if the intended EOL was "\n" only.
+  encoed EOL was found (e.g. '=0D=0A') and therefore changing the checksum of the document if the intended (and found) EOL was "\n" only.
 
 ** What ~MIME::QuotedPrint::decode_qp~ should do
 
