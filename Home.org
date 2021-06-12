@@ -39,7 +39,7 @@
   + Initial bug report :: This is the bug report I submitted quite a while ago: [[https://rt.cpan.org/Public/Bug/Display.html?id=128456]]
   + 2020-08-01: Cretated github issue :: After more than a year in production use and no reaction on my filed CPAN bug,
     I opened a github issue today: [[https://github.com/gisle/mime-base64/issues/9]]
-  + 2021-07-05: Clone and pull request :: As it turns out, =MIME::Base64= found a new maintainer.
+  + 2021-06-05: Clone and pull request :: As it turns out, =MIME::Base64= found a new maintainer.
     My workaround is now in production use since more than two years.
     MIME::Base64 found a new maintainer (or so I read on CPAN).  I cloned the repo here on github
     and submitted a [[https://github.com/Dual-Life/mime-base64/pull/12][pull request]].
