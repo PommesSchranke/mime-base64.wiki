@@ -1,0 +1,43 @@
+* MIME::QuotedPrint is broken
+
+  [[https://gitlab.com/ChipsBarrier/mime-quotedprintmscompat][This little project]] was necessary, to provide a working implementation of
+  =MIME::QuotedPrint::decode_qp= to the Perl libraries used in the projects I work on in my day job.
+
+  I receive signed documents by E-Mail and extract their attachments for further processing.  Outlook tends to attach PDF files
+  quoted printable encoded (which is a bug I cannot fix).  I ran into problems with broken digital signatures, since some of those
+  quoted printable encoded attachment had mixed line endings (some encoded, some not, some \r\n, some \n…). 
+
+  The original version of =MIME::QuotedPrint::decode_qp= module destroys the signatures of signed PDF files with mixed EOLs
+  by changing the contents of the encoded document on decoding, and is therefore not usable in professional workflows
+  when ever electronic signatures are involved. It does so, by enforcing some “standard” EOL on each and every line, "\r\n" namely,
+  and therefor changing the checksum of the document.
+
+** Why I say it's "broken"
+
+  1. It's a bug to render user data useless.
+  2. It's always an bug, to be all too strict on decoding, output and the like.  You should be _very strict_ on input, encoding, and so on.
+  3. All quoted printable decoders I tried (Java, Python, Outlook, Thunderbird...) kept the digital signatures in tact on decoding. 
+     It's the de facto standard of decoding, and there's no reason not to go with it.
+
+* If you need a fix
+
+  I bodged together a workaround, that is in production without problems use since more than two years now.
+  Find it here: [[https://gitlab.com/ChipsBarrier/mime-quotedprintmscompat]]
+
+  My version of =MIME::QuotedPrint::decode_qp= goes with the EOL of the user, if in
+  doubt (i.e. no encoded EOL was found on that line).  And, as a result, saves digital signatures from deterioration.
+
+* History
+
+  + Initial bug report :: This is the bug report I submitted quite a while ago: [[https://rt.cpan.org/Public/Bug/Display.html?id=128456]]
+  + 2020-08-01: Cretated github issue :: After more than a year in production use and no reaction on my filed CPAN bug,
+    I opened a github issue today: [[https://github.com/gisle/mime-base64/issues/9]]
+  + 2021-07-05: Clone and pull request :: As it turns out, =MIME::Base64= found a new maintainer.
+    My workaround is now in production use since more than two years.
+    MIME::Base64 found a new maintainer (or so I read on CPAN).  I cloned the repo here on github
+    and submitted a [[https://github.com/Dual-Life/mime-base64/pull/12][pull request]].
+
+* Rant
+
+  Perl is not dead, it's deaf.  Yes, there are "official" ways to submit bug reports or patches.  It's just that no one
+  listens on the other end of the wire.  A real community is nowhere to be seen.
